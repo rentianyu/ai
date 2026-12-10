@@ -32,6 +32,9 @@ ai/
 ├── win/                         Windows PowerShell 5.1
 │   └── rpm-centos7/
 │
+├── go/                          Go 命令行工具（静态编译，无第三方依赖）
+│   └── sadp_scan/
+│
 └── ShellStore/                  命令订阅源（SMD 格式，给 Shell 商店 App 订阅）
 ```
 
@@ -86,6 +89,14 @@ curl -fsSL https://f.xbta.cc/ai/sh/adl/install.sh | sh
 |---|---|
 | [rpm-centos7/](win/rpm-centos7/) | CentOS 7 离线 RPM 包及全部传递依赖下载器：解析镜像 `repodata`，不需要 rpm / yum / WSL，下载完生成 `install.sh` |
 
+### go — Go 命令行工具
+
+交叉编译出 Windows / Linux（amd64 + arm64）单文件二进制，无第三方依赖。编译与用法见各项目 README。
+
+| 项目 | 作用 |
+|---|---|
+| [sadp_scan/](go/sadp_scan/) | 海康设备序列号扫描器：只用 SADP 发现协议，凭 IP 就能读出序列号 / 型号 / 固件 / 端口 / 网关，**不需要设备密码**，不改设备任何配置；支持双网口聚合、CSV/JSON 导出、二层跨网段扫描、与上次扫描对比新增/离线 |
+
 ### ShellStore — 命令订阅源
 
 SMD 格式的在线命令源，供 [Shell 商店](https://github.com/rentianyu/ShellStore) App 订阅。
@@ -97,7 +108,7 @@ SMD 格式的在线命令源，供 [Shell 商店](https://github.com/rentianyu/S
 ## 仓库机制
 
 - `js/`、`win/`、`sh/`、`ShellStore/` 下的文件在每次 push 后自动同步到 `https://f.xbta.cc/ai/`（见 `.github/workflows/r2-sync.yml`），路径与仓库一致
-- `py/` 是普通源码目录，不参与该同步，直接从仓库取用
+- `py/`、`go/` 是普通源码目录，**不参与**该同步，直接从仓库取用、自行编译
 - 目录重构前的旧地址（`ai/sh/opsq.sh`、`ai/sh/install.sh`、`ai/win/rpm-centos7.ps1`）保留为兼容别名，老用户的更新链路不受影响
 - 同步完成后，仓库提交历史会压平为单个快照提交
 
