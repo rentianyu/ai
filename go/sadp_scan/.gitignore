@@ -1,0 +1,13 @@
+# 编译产物
+sadp_scan
+sadp_scan_amd64
+sadp_scan_arm64
+sadp_scan_linux
+sadp_scan.exe
+*.exe
+
+# 运行产物
+hik-*.csv
+result.csv
+result.json
+.sadp_history.json
